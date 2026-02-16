@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
+import com.google.firebase.auth.FirebaseAuth
 
 class StudentDashboardActivity : AppCompatActivity() {
 
@@ -25,7 +26,8 @@ class StudentDashboardActivity : AppCompatActivity() {
         }
 
         findViewById<ImageView>(R.id.logoutBtn).setOnClickListener {
-            val intent = Intent(this, RoleSelectionActivity::class.java)
+            FirebaseAuth.getInstance().signOut()
+            val intent = Intent(this, LoginActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
             finish()

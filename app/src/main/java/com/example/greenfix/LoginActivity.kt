@@ -10,14 +10,21 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.card.MaterialCardView
 import androidx.core.content.ContextCompat
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class LoginActivity : AppCompatActivity() {
 
     private var selectedRole = "Student" // Default role
+    private lateinit var auth: FirebaseAuth
+    private lateinit var db: FirebaseFirestore
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
+
+        auth = FirebaseAuth.getInstance()
+        db = FirebaseFirestore.getInstance()
 
         // Cards
         val cardStudent = findViewById<MaterialCardView>(R.id.cardStudent)
@@ -58,28 +65,33 @@ class LoginActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // Credential check
-            val isValid = when (selectedRole) {
-                "Student" -> email == "student@greenfix.com" && password == "student123"
-                "Admin" -> email == "admin@greenfix.com" && password == "admin123"
-                "Worker" -> email == "worker@greenfix.com" && password == "worker123"
-                else -> false
-            }
-
-            if (isValid) {
-                val intent = when (selectedRole) {
-                    "Student" -> Intent(this, StudentDashboardActivity::class.java)
-                    "Admin" -> Intent(this, AdminDashboardActivity::class.java)
-                    "Worker" -> Intent(this, WorkerDashboardActivity::class.java)
-                    else -> null
+            auth.signInWithEmailAndPassword(email, password)
+                .addOnCompleteListener(this) { task ->
+                    if (task.isSuccessful) {
+                        val userId = auth.currentUser?.uid
+                        if (userId != null) {
+                            db.collection("users").document(userId).get()
+                                .addOnSuccessListener { document ->
+                                    if (document != null && document.exists()) {
+                                        val role = document.getString("role")
+                                        if (role == selectedRole) {
+                                            navigateToDashboard(role)
+                                        } else {
+                                            auth.signOut()
+                                            Toast.makeText(this, "Incorrect role selected", Toast.LENGTH_SHORT).show()
+                                        }
+                                    } else {
+                                        Toast.makeText(this, "User data not found", Toast.LENGTH_SHORT).show()
+                                    }
+                                }
+                                .addOnFailureListener { e ->
+                                    Toast.makeText(this, "Error fetching user data: ${e.message}", Toast.LENGTH_SHORT).show()
+                                }
+                        }
+                    } else {
+                        Toast.makeText(this, "Authentication failed: ${task.exception?.message}", Toast.LENGTH_SHORT).show()
+                    }
                 }
-                intent?.let {
-                    startActivity(it)
-                    finish()
-                }
-            } else {
-                Toast.makeText(this, "Invalid credentials for $selectedRole", Toast.LENGTH_SHORT).show()
-            }
         }
 
         signupText.setOnClickListener {
@@ -91,6 +103,19 @@ class LoginActivity : AppCompatActivity() {
         forgotPasswordText.setOnClickListener {
             val intent = Intent(this, ForgotPasswordActivity::class.java)
             startActivity(intent)
+        }
+    }
+
+    private fun navigateToDashboard(role: String?) {
+        val intent = when (role) {
+            "Student" -> Intent(this, StudentDashboardActivity::class.java)
+            "Admin" -> Intent(this, AdminDashboardActivity::class.java)
+            "Worker" -> Intent(this, WorkerDashboardActivity::class.java)
+            else -> null
+        }
+        intent?.let {
+            startActivity(it)
+            finish()
         }
     }
 
