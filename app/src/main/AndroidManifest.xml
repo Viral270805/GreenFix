@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="GreenFix"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.GreenFix">
+
+        <!-- SPLASH SCREEN FIRST -->
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- ROLE SELECTION -->
+        <activity android:name=".RoleSelectionActivity" android:exported="false"/>
+
+        <!-- LOGIN & SIGNUP -->
+        <activity android:name=".LoginActivity" android:exported="false"/>
+        <activity android:name=".SignupActivity" android:exported="false"/>
+
+        <!-- FORGOT PASSWORD FLOW -->
+        <activity android:name=".ForgotPasswordActivity" android:exported="false"/>
+        <activity android:name=".OtpVerificationActivity" android:exported="false"/>
+        <activity android:name=".ResetPasswordActivity" android:exported="false"/>
+
+        <!-- DASHBOARDS -->
+        <activity android:name=".StudentDashboardActivity" android:exported="false"/>
+        <activity android:name=".AdminDashboardActivity" android:exported="false"/>
+        <activity android:name=".WorkerDashboardActivity" android:exported="false"/>
+
+        <!-- STUDENT FEATURES -->
+        <activity android:name=".ReportIssueActivity" android:exported="false"/>
+        <activity android:name=".MyComplaintsActivity" android:exported="false"/>
+        <activity android:name=".TrackStatusActivity" android:exported="false"/>
+        <activity android:name=".SustainabilityScoreActivity" android:exported="false"/>
+
+        <!-- ADMIN FEATURES -->
+        <activity android:name=".AssignTaskActivity" android:exported="false"/>
+        <activity android:name=".WorkerManagementActivity" android:exported="false"/>
+        <activity android:name=".AnalyticsActivity" android:exported="false"/>
+
+        <!-- WORKER FEATURES -->
+        <activity android:name=".AssignedTaskActivity" android:exported="false"/>
+        <activity android:name=".UploadProofActivity" android:exported="false"/>
+
+        <!-- COMMON -->
+        <activity android:name=".NotificationsActivity" android:exported="false"/>
+        <activity android:name=".ProfileActivity" android:exported="false"/>
+
+    </application>
+
+</manifest>

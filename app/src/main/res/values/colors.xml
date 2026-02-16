@@ -1,0 +1,17 @@
+<resources>
+
+    <color name="bg">#0D1117</color>
+    <color name="card">#161B22</color>
+    <color name="primary">#4CAF50</color>
+    <color name="secondary">#00E676</color>
+    <color name="textWhite">#FFFFFF</color>
+    <color name="textGrey">#B0B3B8</color>
+    <color name="editBg">#21262D</color>
+    <color name="cardBg">#1E1E1E</color>
+    <color name="textLight">#B0B0B0</color>
+
+    <!-- New Button Colors -->
+    <color name="button_gradient_start">#00E676</color>
+    <color name="button_gradient_end">#4CAF50</color>
+
+</resources>
