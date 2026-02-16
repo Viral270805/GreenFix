@@ -45,21 +45,21 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Task Details"
+                android:text="Task Name"
                 android:textColor="@color/textGrey"
                 android:textSize="14sp"
-                android:layout_marginBottom="16dp"/>
+                android:layout_marginBottom="8dp"/>
 
             <EditText
                 android:id="@+id/taskNameInput"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:hint="Task Name (e.g., Clean Block A)"
                 android:background="@drawable/edittext_style"
+                android:hint="Enter task name"
+                android:paddingHorizontal="12dp"
                 android:textColor="@color/textWhite"
                 android:textColorHint="@color/textGrey"
-                android:paddingHorizontal="16dp"
-                android:inputType="textCapSentences" />
+                android:inputType="text"/>
 
             <TextView
                 android:layout_width="wrap_content"

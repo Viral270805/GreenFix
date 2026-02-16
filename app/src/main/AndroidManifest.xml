@@ -54,6 +54,9 @@
 
         <!-- ADMIN FEATURES -->
         <activity android:name=".AssignTaskActivity" android:exported="false"/>
+        <activity android:name=".ManageIssuesActivity" android:exported="false"/>
+        <activity android:name=".ManageTasksActivity" android:exported="false"/>
+        <activity android:name=".ReviewSubmissionActivity" android:exported="false"/>
         <activity android:name=".WorkerManagementActivity" android:exported="false"/>
         <activity android:name=".AnalyticsActivity" android:exported="false"/>
 

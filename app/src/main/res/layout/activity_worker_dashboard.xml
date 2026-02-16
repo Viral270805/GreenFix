@@ -146,10 +146,20 @@
                     android:orientation="horizontal"
                     android:padding="20dp">
 
-                    <View
+                    <FrameLayout
                         android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:background="@drawable/action_icon_bg_tasks" />
+                        android:layout_height="48dp">
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/action_icon_bg_tasks" />
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:src="@android:drawable/ic_menu_agenda"
+                            app:tint="@color/textWhite" />
+                    </FrameLayout>
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -199,10 +209,20 @@
                     android:orientation="horizontal"
                     android:padding="20dp">
 
-                    <View
+                    <FrameLayout
                         android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:background="@drawable/action_icon_bg_upload" />
+                        android:layout_height="48dp">
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/action_icon_bg_upload" />
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:src="@android:drawable/ic_menu_camera"
+                            app:tint="@color/textWhite" />
+                    </FrameLayout>
 
                     <LinearLayout
                         android:layout_width="0dp"

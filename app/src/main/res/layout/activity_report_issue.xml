@@ -14,21 +14,28 @@
         android:layout_height="wrap_content"/>
 
     <EditText
+        android:id="@+id/issueTitle"
         android:hint="Issue Title"
         android:background="@drawable/edittext_style"
         android:textColor="@color/textWhite"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:padding="12dp"/>
 
     <EditText
+        android:id="@+id/issueDesc"
         android:hint="Describe Issue"
         android:background="@drawable/edittext_style"
         android:textColor="@color/textWhite"
         android:layout_marginTop="12dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:gravity="top"
+        android:minLines="5"
+        android:padding="12dp"/>
 
     <Button
+        android:id="@+id/submitIssueBtn"
         android:text="Submit"
         android:background="@drawable/button_style"
         android:textColor="@color/textWhite"

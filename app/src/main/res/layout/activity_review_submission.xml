@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/reviewTaskName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Task: Loading..."
+        android:textColor="@color/textWhite"
+        android:textSize="22sp"
+        android:fontFamily="sans-serif-black"
+        android:layout_marginBottom="16dp"/>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        app:cardBackgroundColor="@color/card"
+        app:cardCornerRadius="20dp"
+        app:strokeColor="@color/primary"
+        app:strokeWidth="1dp"
+        android:layout_marginBottom="24dp">
+
+        <ImageView
+            android:id="@+id/submissionImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:src="@android:drawable/ic_menu_gallery" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Rate Performance"
+        android:textColor="@color/textGrey"
+        android:layout_marginBottom="8dp"/>
+
+    <RatingBar
+        android:id="@+id/performanceRating"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:numStars="5"
+        android:stepSize="1"
+        android:progressTint="@color/primary"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="24dp"
+        style="?android:attr/ratingBarStyleIndicator"
+        android:isIndicator="false"/>
+
+    <EditText
+        android:id="@+id/reviewInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Feedback"
+        android:textColor="@color/textWhite"
+        android:textColorHint="@color/textGrey"
+        android:background="@drawable/edittext_style"
+        android:padding="16dp"
+        android:minLines="3"
+        android:gravity="top"
+        android:layout_marginBottom="24dp"/>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/submitReviewBtn"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="SUBMIT REVIEW"
+        android:fontFamily="sans-serif-black"
+        app:cornerRadius="16dp"
+        android:backgroundTint="@color/primary"/>
+
+</LinearLayout>
