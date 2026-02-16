@@ -2,9 +2,11 @@ package com.example.greenfix
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -29,6 +31,8 @@ class SignupActivity : AppCompatActivity() {
         val nameEditText = findViewById<EditText>(R.id.signupName)
         val emailEditText = findViewById<EditText>(R.id.signupEmail)
         val passwordEditText = findViewById<EditText>(R.id.signupPassword)
+        val workerExpertise = findViewById<EditText>(R.id.workerExpertise)
+        val workerDetailsLayout = findViewById<LinearLayout>(R.id.workerDetailsLayout)
         val signupBtn = findViewById<Button>(R.id.signupBtn)
         val loginText = findViewById<TextView>(R.id.loginText)
 
@@ -37,19 +41,25 @@ class SignupActivity : AppCompatActivity() {
         val cardWorker = findViewById<MaterialCardView>(R.id.signupCardWorker)
         val cardAdmin = findViewById<MaterialCardView>(R.id.signupCardAdmin)
 
-        updateRoleUI()
+        updateRoleUI(workerDetailsLayout)
 
-        cardStudent.setOnClickListener { selectedRole = "Student"; updateRoleUI() }
-        cardWorker.setOnClickListener { selectedRole = "Worker"; updateRoleUI() }
-        cardAdmin.setOnClickListener { selectedRole = "Admin"; updateRoleUI() }
+        cardStudent.setOnClickListener { selectedRole = "Student"; updateRoleUI(workerDetailsLayout) }
+        cardWorker.setOnClickListener { selectedRole = "Worker"; updateRoleUI(workerDetailsLayout) }
+        cardAdmin.setOnClickListener { selectedRole = "Admin"; updateRoleUI(workerDetailsLayout) }
 
         signupBtn.setOnClickListener {
             val name = nameEditText.text.toString().trim()
             val email = emailEditText.text.toString().trim()
             val password = passwordEditText.text.toString().trim()
+            val expertise = workerExpertise.text.toString().trim()
 
             if (name.isEmpty() || email.isEmpty() || password.isEmpty()) {
                 Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            if (selectedRole == "Worker" && expertise.isEmpty()) {
+                Toast.makeText(this, "Please enter your expertise", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -61,8 +71,14 @@ class SignupActivity : AppCompatActivity() {
                             "name" to name,
                             "email" to email,
                             "role" to selectedRole,
-                            "uid" to userId
+                            "uid" to userId,
+                            "rating" to 5.0, // Default rating
+                            "totalRatings" to 0
                         )
+
+                        if (selectedRole == "Worker") {
+                            user["expertise"] = expertise
+                        }
 
                         if (userId != null) {
                             db.collection("users").document(userId)
@@ -82,7 +98,7 @@ class SignupActivity : AppCompatActivity() {
         loginText.setOnClickListener { finish() }
     }
 
-    private fun updateRoleUI() {
+    private fun updateRoleUI(workerDetailsLayout: LinearLayout) {
         val cardStudent = findViewById<MaterialCardView>(R.id.signupCardStudent)
         val cardWorker = findViewById<MaterialCardView>(R.id.signupCardWorker)
         val cardAdmin = findViewById<MaterialCardView>(R.id.signupCardAdmin)
@@ -98,6 +114,8 @@ class SignupActivity : AppCompatActivity() {
         resetCard(cardStudent, imgStudent, txtStudent)
         resetCard(cardWorker, imgWorker, txtWorker)
         resetCard(cardAdmin, imgAdmin, txtAdmin)
+
+        workerDetailsLayout.visibility = if (selectedRole == "Worker") View.VISIBLE else View.GONE
 
         when (selectedRole) {
             "Student" -> highlightCard(cardStudent, imgStudent, txtStudent)

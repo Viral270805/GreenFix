@@ -188,6 +188,28 @@
             android:textColor="@color/textWhite"
             android:textColorHint="@color/textGrey" />
 
+        <LinearLayout
+            android:id="@+id/workerDetailsLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <EditText
+                android:id="@+id/workerExpertise"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/edittext_style"
+                android:drawableStart="@android:drawable/ic_menu_info_details"
+                android:drawablePadding="12dp"
+                android:drawableTint="@color/textGrey"
+                android:hint="Work Type (e.g. Cleaning, Repair)"
+                android:padding="16dp"
+                android:textColor="@color/textWhite"
+                android:textColorHint="@color/textGrey" />
+        </LinearLayout>
+
         <EditText
             android:id="@+id/signupPassword"
             android:layout_width="match_parent"

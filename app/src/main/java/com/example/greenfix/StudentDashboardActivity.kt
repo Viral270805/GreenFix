@@ -3,6 +3,7 @@ package com.example.greenfix
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
 import com.google.firebase.auth.FirebaseAuth
@@ -32,5 +33,9 @@ class StudentDashboardActivity : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
+        
+        // Aesthetic greeting
+        val user = FirebaseAuth.getInstance().currentUser
+        findViewById<TextView>(R.id.welcomeText).text = "Hello, ${user?.displayName ?: "Eco Warrior"}!"
     }
 }

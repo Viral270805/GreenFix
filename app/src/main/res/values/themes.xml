@@ -4,10 +4,14 @@
         <!-- Customize your light theme here. -->
         <item name="colorPrimary">@color/primary</item>
         <item name="colorOnPrimary">@color/textWhite</item>
+
+        <!-- Fix for Material3 buttons ignoring background drawable -->
+        <item name="android:buttonStyle">@style/CustomButtonStyle</item>
     </style>
 
     <style name="Theme.GreenFix" parent="Base.Theme.GreenFix">
-        <item name="android:buttonStyle">@style/CustomButtonStyle</item>
+        <!-- Ensure MaterialButton doesn't override with primary color -->
+        <item name="materialButtonStyle">@style/CustomMaterialButtonStyle</item>
     </style>
 
     <style name="CustomButtonStyle" parent="Widget.AppCompat.Button">
@@ -16,5 +20,18 @@
         <item name="android:textColor">@color/textWhite</item>
         <item name="android:textSize">18sp</item>
         <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="CustomMaterialButtonStyle" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@null</item>
+        <item name="android:background">@drawable/button_style</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/textWhite</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="CircleShape">
+        <item name="cornerSize">50%</item>
     </style>
 </resources>

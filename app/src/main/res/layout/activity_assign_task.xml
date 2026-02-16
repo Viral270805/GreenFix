@@ -1,38 +1,114 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
-    android:padding="24dp"
-    android:background="@color/bg"
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <!-- Header Section -->
+    <View
+        android:id="@+id/headerBg"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:background="@drawable/admin_header_gradient"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:text="Assign Task"
-        android:textSize="24sp"
-        android:textColor="@color/textWhite"
-        android:layout_marginBottom="20dp"
+        android:id="@+id/titleText"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
-
-    <EditText
-        android:hint="Task Name"
-        android:background="@drawable/edittext_style"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="60dp"
+        android:text="Assign New Task"
         android:textColor="@color/textWhite"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:textSize="28sp"
+        android:fontFamily="sans-serif-black"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <EditText
-        android:hint="Worker ID"
-        android:background="@drawable/edittext_style"
-        android:textColor="@color/textWhite"
-        android:layout_marginTop="12dp"
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="-40dp"
+        app:cardBackgroundColor="@color/card"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="8dp"
+        app:layout_constraintTop_toBottomOf="@+id/headerBg">
 
-    <Button
-        android:text="Assign"
-        android:background="@drawable/button_style"
-        android:textColor="@color/textWhite"
-        android:layout_marginTop="20dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
-</LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Task Details"
+                android:textColor="@color/textGrey"
+                android:textSize="14sp"
+                android:layout_marginBottom="16dp"/>
+
+            <EditText
+                android:id="@+id/taskNameInput"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:hint="Task Name (e.g., Clean Block A)"
+                android:background="@drawable/edittext_style"
+                android:textColor="@color/textWhite"
+                android:textColorHint="@color/textGrey"
+                android:paddingHorizontal="16dp"
+                android:inputType="textCapSentences" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Select Task Category"
+                android:textColor="@color/textGrey"
+                android:textSize="14sp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"/>
+
+            <Spinner
+                android:id="@+id/categorySpinner"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@drawable/edittext_style"
+                android:paddingHorizontal="12dp"
+                android:popupBackground="@color/card" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Select Worker"
+                android:textColor="@color/textGrey"
+                android:textSize="14sp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"/>
+
+            <Spinner
+                android:id="@+id/workerSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@drawable/edittext_style"
+                android:paddingHorizontal="12dp"
+                android:popupBackground="@color/card" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/assignBtn"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="32dp"
+                android:text="Create Task"
+                android:textAllCaps="false"
+                android:textSize="18sp"
+                android:textColor="@color/textWhite"
+                app:backgroundTint="@null"
+                android:background="@drawable/button_style"
+                app:cornerRadius="20dp" />
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
